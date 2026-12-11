@@ -49,7 +49,6 @@ Delete `HRDPTT.mmr` from the MMTTY/MMSSTV/MMVARI installation folder.
 | Version | Date | Notes |
 | --- | --- | --- |
 | 0.60 | December 8, 2026 | Updated for Ham Radio Deluxe v6.10.0.290 (HRD v6 framed TCP protocol) and Visual Studio 2026 |
-| 0.55 | April 22, 2008 | Ported from DDE to TCP |
 | 0.53 | July 29, 2006 | Fixed unstable behavior with MMSSTV |
 | 0.52 | May 11, 2005 | Fixed an MMSSTV timing issue |
 | 0.5 | January 19, 2005 | Bug fix |
