@@ -1,0 +1,17 @@
+; RPClient.def : DLL 用のモジュール パラメータ宣言
+
+LIBRARY      "HRDPTT"
+DESCRIPTION  'HRDPTT Windows Dynamic Link Library'
+
+EXPORTS
+    ; 明示的なエクスポートはここへ記述できます
+	mmrpOpen			@1
+	mmrpClose			@2
+	mmrpSetHandle		@3
+	mmrpGetStatus		@4
+	mmrpSetPTT			@5
+	mmrpPutChar			@6
+	mmrpGetChar			@7
+	mmrpPolling			@8
+	mmrpGetFreq			@9
+	mmrpGetDefCommand	@10
