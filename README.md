@@ -2,10 +2,20 @@
 
 HRDPTT is a Windows DLL that bridges MMHAMSOFT applications (MMTTY, MMSSTV, and MMVARI) with Ham Radio Deluxe. It allows MMTTY/MMSSTV/MMVARI to key the transceiver (PTT) via Ham Radio Deluxe and read the transceiver's current frequency.
 
-I originally wrote HRDPTT almost 20 years ago and had largely forgotten how it worked. Recently, I received a report that it had become incompatible with Ham Radio Deluxe v6.10.0.290—pressing **TX** in MMTTY caused Ham Radio Deluxe to crash. Because the original implementation relied on DDE (Dynamic Data Exchange), an older Windows IPC mechanism, Ham Radio Deluxe likely changed or removed its DDE support.
+I originally wrote HRDPTT almost 20 years ago and had largely forgotten how it worked. 
 
-I have updated HRDPTT to use a TCP socket connection instead of DDE, and published the source code on GitHub for anyone interested.
+Recently, I received a report that it had become incompatible with the
+latest Ham Radio Deluxe v6.10.0.290: when the user pressed TX in MMTTY,
+Ham Radio Deluxe crashed. HRDPTT originally used DDE (Dynamic Data
+Exchange) and was ported to a TCP socket connection in 2008, but current
+versions of Ham Radio Deluxe speak a newer protocol on that connection,
+and the old plain-text commands no longer work.
 
+I have now updated HRDPTT for the current Ham Radio Deluxe protocol, and
+confirmed that PTT and frequency display work again with MMTTY. The fix
+has also been confirmed by Frank PD3F, who reported that Ham Radio
+Deluxe no longer crashes. Thank you very much, Frank. In addition, I have published the source code
+on GitHub for anyone interested.
 ## How It Works
 
 HRDPTT is loaded by MMHAMSOFT programs (`MMTTY`, `MMSSTV`, `MMVARI`) through their custom radio command plugin interface (`*.mmr`). It connects to Ham Radio Deluxe's IP Server on the same PC (`127.0.0.1`, TCP port `7809`) and forwards PTT on/off commands and frequency queries.
